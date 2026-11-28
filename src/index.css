@@ -1,0 +1,450 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", "Segoe UI", system-ui, sans-serif;
+    --font-numeric: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+
+    --apple-bg: #F5F5F7;
+    --apple-surface: #FFFFFF;
+    --apple-surface-subtle: #F9F9FB;
+    --apple-surface-hover: #F2F2F5;
+    --apple-text: #1D1D1F;
+    --apple-text-secondary: #6E6E73;
+    --apple-text-tertiary: #86868B;
+    --apple-border: rgba(0, 0, 0, 0.08);
+    --apple-border-strong: rgba(0, 0, 0, 0.14);
+    --apple-blue: #0071E3;
+    --apple-blue-hover: #0077ED;
+    --apple-blue-soft: rgba(0, 113, 227, 0.10);
+    --apple-green: #1D8F4E;
+    --apple-amber: #C97A00;
+    --apple-red: #D93025;
+    --apple-glass: rgba(255, 255, 255, 0.78);
+    --apple-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.03);
+    --apple-card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 14px 32px rgba(0, 0, 0, 0.05);
+    --apple-popover-shadow: 0 12px 36px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark {
+    --apple-bg: #0B0C0E;
+    --apple-surface: #16171A;
+    --apple-surface-subtle: #1C1D21;
+    --apple-surface-hover: #23252A;
+    --apple-text: #F5F5F7;
+    --apple-text-secondary: #A1A1A6;
+    --apple-text-tertiary: #7A7A80;
+    --apple-border: rgba(255, 255, 255, 0.09);
+    --apple-border-strong: rgba(255, 255, 255, 0.16);
+    --apple-blue: #0A84FF;
+    --apple-blue-hover: #3399FF;
+    --apple-blue-soft: rgba(10, 132, 255, 0.16);
+    --apple-green: #32D74B;
+    --apple-amber: #FFD60A;
+    --apple-red: #FF453A;
+    --apple-glass: rgba(22, 23, 26, 0.78);
+    --apple-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.24);
+    --apple-card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.42), 0 18px 36px rgba(0, 0, 0, 0.34);
+    --apple-popover-shadow: 0 16px 44px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.36);
+  }
+
+  html {
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono, .font-numeric, .tabular-nums, input[type="number"] {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
+    letter-spacing: -0.012em;
+  }
+
+  button, a, select, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ==================== APPLE DESIGN SYSTEM PRIMITIVES ==================== */
+
+.apple-surface {
+  background-color: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 16px;
+  box-shadow: var(--apple-card-shadow);
+}
+
+.apple-card {
+  background-color: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 16px;
+  box-shadow: var(--apple-card-shadow);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.apple-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--apple-card-shadow-hover);
+  border-color: var(--apple-border-strong);
+}
+
+.apple-glass {
+  background-color: var(--apple-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-color: var(--apple-border);
+}
+
+.apple-popover {
+  background-color: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 16px;
+  box-shadow: var(--apple-popover-shadow);
+  animation: appleDropdownIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.apple-btn-primary {
+  background-color: var(--apple-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25);
+}
+.apple-btn-primary:hover {
+  background-color: var(--apple-blue-hover);
+}
+.apple-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.apple-btn-secondary {
+  background-color: var(--apple-surface);
+  color: var(--apple-text);
+  border: 1px solid var(--apple-border-strong);
+  font-weight: 500;
+  border-radius: 10px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.apple-btn-secondary:hover {
+  background-color: var(--apple-surface-hover);
+}
+.apple-btn-secondary:active {
+  transform: scale(0.985);
+}
+
+.apple-btn-ghost {
+  color: var(--apple-text-secondary);
+  border-radius: 10px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.apple-btn-ghost:hover {
+  background-color: var(--apple-surface-hover);
+  color: var(--apple-text);
+}
+
+.apple-input {
+  background-color: var(--apple-surface);
+  color: var(--apple-text);
+  border: 1px solid var(--apple-border-strong);
+  border-radius: 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  outline: none;
+}
+.apple-input:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3.5px var(--apple-blue-soft);
+}
+
+.apple-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background-color: rgba(118, 118, 128, 0.12);
+}
+.dark .apple-segmented {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.apple-segmented-btn {
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.apple-segmented-btn:hover {
+  color: var(--apple-text);
+}
+.apple-segmented-btn.is-active {
+  background-color: var(--apple-surface);
+  color: var(--apple-text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+.dark .apple-segmented-btn.is-active {
+  background-color: #2C2D33;
+  color: #FFFFFF;
+}
+
+/* Enterprise Apple Table Styling */
+.apple-table-wrap {
+  background-color: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 16px;
+  box-shadow: var(--apple-card-shadow);
+  overflow: hidden;
+}
+
+.apple-table thead th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--apple-text-secondary);
+  background-color: var(--apple-surface-subtle);
+  border-bottom: 1px solid var(--apple-border);
+  white-space: nowrap;
+}
+
+.apple-table tbody tr {
+  border-bottom: 1px solid var(--apple-border);
+  transition: background-color 130ms ease;
+}
+.apple-table tbody tr:last-child {
+  border-bottom: none;
+}
+.apple-table tbody tr:hover {
+  background-color: var(--apple-surface-hover);
+}
+
+/* Unified visual elevation for existing module cards & forms so EVERY module feels cohesive */
+#view-content > div {
+  animation: appleFadeUp 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#view-content .rounded-xl.border.bg-white,
+#view-content .rounded-2xl.border.bg-white {
+  background-color: var(--apple-surface);
+  border-color: var(--apple-border);
+  box-shadow: var(--apple-card-shadow);
+  border-radius: 16px;
+}
+
+.dark #view-content .dark\:bg-slate-900 {
+  background-color: var(--apple-surface);
+}
+.dark #view-content .dark\:border-slate-800 {
+  border-color: var(--apple-border);
+}
+.dark #view-content .dark\:bg-slate-950,
+.dark #view-content .dark\:bg-slate-800\/50,
+.dark #view-content .dark\:bg-slate-800\/40 {
+  background-color: var(--apple-surface-subtle);
+}
+
+#view-content input:focus,
+#view-content select:focus,
+#view-content textarea:focus,
+#app-modal-overlay input:focus,
+#app-modal-overlay select:focus,
+#app-modal-overlay textarea:focus,
+#app-submodal-overlay input:focus,
+#app-submodal-overlay select:focus,
+#app-submodal-overlay textarea:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3px var(--apple-blue-soft);
+  outline: none;
+}
+
+/* Sidebar Tooltip when Collapsed */
+.sidebar-collapsed-item {
+  position: relative;
+}
+.sidebar-collapsed-item .sidebar-tooltip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #1D1D1F;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 60;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.dark .sidebar-collapsed-item .sidebar-tooltip {
+  background-color: #2C2D33;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sidebar-collapsed-item:hover .sidebar-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Highlight mark for smart search */
+mark.search-hl {
+  background-color: rgba(0, 113, 227, 0.16);
+  color: #0071E3;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.dark mark.search-hl {
+  background-color: rgba(10, 132, 255, 0.28);
+  color: #64B5FF;
+}
+
+/* Skeleton Loader */
+.apple-skeleton {
+  background: linear-gradient(90deg, rgba(140, 140, 150, 0.08) 25%, rgba(140, 140, 150, 0.18) 50%, rgba(140, 140, 150, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: appleShimmer 1.4s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+/* Animations */
+@keyframes appleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes appleScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes appleDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleDrawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes appleShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-modal-in {
+  animation: appleScaleIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: appleDrawerIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(134, 134, 139, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 134, 139, 0.52);
+}
+
+/* Safe-area spacing for hybrid mobile bottom navigation */
+.pb-mobile-nav {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Print styles for invoices, reports, and thermal receipts */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

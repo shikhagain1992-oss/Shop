@@ -1,0 +1,6 @@
+{
+  "name": "KhataFlow — Shop Management & GST Billing",
+  "description": "Complete Indian shop management, GST invoicing, inventory tracking, party ledgers, double-entry accounting, banking, online store, and business reporting system powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

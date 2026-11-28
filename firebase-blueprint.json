@@ -1,0 +1,518 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account preferences and active business pointer (strictly private PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "activeBusinessId": { "type": "string", "maxLength": 128 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Isolated tenant business profile, GSTIN, invoice numbering config, and online store settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "tradeName": { "type": "string", "maxLength": 150 },
+        "businessType": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 400 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "stateCode": { "type": "string", "maxLength": 10 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "pan": { "type": "string", "maxLength": 15 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "bankAccountNo": { "type": "string", "maxLength": 50 },
+        "bankIfsc": { "type": "string", "maxLength": 20 },
+        "financialYear": { "type": "string", "maxLength": 20 },
+        "invoicePrefix": { "type": "string", "maxLength": 20 },
+        "invoiceSeq": { "type": "number" },
+        "purchasePrefix": { "type": "string", "maxLength": 20 },
+        "purchaseSeq": { "type": "number" },
+        "quotationPrefix": { "type": "string", "maxLength": 20 },
+        "quotationSeq": { "type": "number" },
+        "orderPrefix": { "type": "string", "maxLength": 20 },
+        "orderSeq": { "type": "number" },
+        "challanPrefix": { "type": "string", "maxLength": 20 },
+        "challanSeq": { "type": "number" },
+        "termsAndConditions": { "type": "string", "maxLength": 1000 },
+        "invoiceTemplate": { "type": "string", "enum": ["classic", "modern", "thermal"] },
+        "logoDataUrl": { "type": "string", "maxLength": 150000 },
+        "signatureDataUrl": { "type": "string", "maxLength": 150000 },
+        "storeEnabled": { "type": "boolean" },
+        "storeTagline": { "type": "string", "maxLength": 200 },
+        "storeWhatsapp": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "state", "stateCode", "financialYear", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category within a business.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "name", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product or service item with pricing, GST, batch, expiry, and stock levels.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "itemType": { "type": "string", "enum": ["product", "service"] },
+        "sku": { "type": "string", "maxLength": 60 },
+        "barcode": { "type": "string", "maxLength": 60 },
+        "hsnCode": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "maxLength": 100 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "unit": { "type": "string", "maxLength": 20 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "taxInclusive": { "type": "boolean" },
+        "openingStock": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "batchNumber": { "type": "string", "maxLength": 60 },
+        "serialNumber": { "type": "string", "maxLength": 80 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "location": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageDataUrl": { "type": "string", "maxLength": 150000 },
+        "showInStore": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "name", "unit", "purchasePrice", "sellingPrice", "gstRate", "currentStock", "minStock", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or Supplier party record with GSTIN, credit limit, and running balance.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "partyType": { "type": "string", "enum": ["customer", "supplier", "both"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 400 },
+        "shippingAddress": { "type": "string", "maxLength": 400 },
+        "state": { "type": "string", "maxLength": 80 },
+        "stateCode": { "type": "string", "maxLength": 10 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "openingBalance": { "type": "number" },
+        "balanceType": { "type": "string", "enum": ["receivable", "payable"] },
+        "currentBalance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "partyType", "name", "openingBalance", "currentBalance", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Billing document covering GST/Non-GST Sales, Purchases, Quotations, Proforma, Orders, Delivery Challans, Credit/Debit Notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "docType": {
+          "type": "string",
+          "enum": [
+            "sale_gst",
+            "sale_nongst",
+            "sale_retail",
+            "sale_wholesale",
+            "sale_service",
+            "purchase",
+            "quotation",
+            "proforma",
+            "delivery_challan",
+            "credit_note",
+            "debit_note",
+            "sales_order",
+            "purchase_order"
+          ]
+        },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "partyPhone": { "type": "string", "maxLength": 30 },
+        "partyGstin": { "type": "string", "maxLength": 20 },
+        "partyAddress": { "type": "string", "maxLength": 400 },
+        "placeOfSupply": { "type": "string", "maxLength": 80 },
+        "placeOfSupplyCode": { "type": "string", "maxLength": 10 },
+        "isInterState": { "type": "boolean" },
+        "taxMode": { "type": "string", "enum": ["exclusive", "inclusive", "none"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "taxableAmount": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "taxTotal": { "type": "number" },
+        "shippingCharge": { "type": "number" },
+        "additionalCharge": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 30 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "pending", "completed", "converted", "cancelled", "overdue"] },
+        "convertedToId": { "type": "string", "maxLength": 128 },
+        "convertedFromId": { "type": "string", "maxLength": 128 },
+        "irnNumber": { "type": "string", "maxLength": 100 },
+        "ackNumber": { "type": "string", "maxLength": 60 },
+        "ewayBillNo": { "type": "string", "maxLength": 40 },
+        "vehicleNo": { "type": "string", "maxLength": 40 },
+        "transporter": { "type": "string", "maxLength": 120 },
+        "consignorDetails": { "type": "string", "maxLength": 300 },
+        "consigneeDetails": { "type": "string", "maxLength": 300 },
+        "deliveryInstructions": { "type": "string", "maxLength": 300 },
+        "deliveryStatus": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "terms": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "docType", "invoiceNumber", "date", "partyName", "items", "grandTotal", "paidAmount", "balanceAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment-In from customers or Payment-Out to suppliers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "paymentType": { "type": "string", "enum": ["payment_in", "payment_out"] },
+        "receiptNumber": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20 },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "partyName": { "type": "string", "maxLength": 160 },
+        "invoiceId": { "type": "string", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Cheque", "Card", "Other"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "chequeNumber": { "type": "string", "maxLength": 40 },
+        "chequeStatus": { "type": "string", "enum": ["none", "pending", "cleared", "bounced"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["active", "reversed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "paymentType", "receiptNumber", "date", "partyName", "amount", "method", "status", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense with GST ITC tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "amount": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "itcEligible": { "type": "boolean" },
+        "vendorName": { "type": "string", "maxLength": 150 },
+        "vendorGstin": { "type": "string", "maxLength": 20 },
+        "date": { "type": "string", "maxLength": 20 },
+        "paymentMethod": { "type": "string", "maxLength": 30 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "category", "description", "amount", "totalAmount", "date", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "Income": {
+      "title": "Income",
+      "description": "Non-sales business income (Interest, Commission, Rental, Miscellaneous).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "paymentMethod": { "type": "string", "maxLength": 30 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "category", "description", "amount", "date", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "StockTransaction": {
+      "title": "StockTransaction",
+      "description": "Auditable inventory movement ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "txType": { "type": "string", "enum": ["stock_in", "stock_out", "adjustment", "transfer", "sale", "purchase", "sale_return", "purchase_return", "reversal"] },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "beforeStock": { "type": "number" },
+        "afterStock": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "refNumber": { "type": "string", "maxLength": 60 },
+        "batchNumber": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "productId", "productName", "txType", "quantity", "date", "createdAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Cash, Bank, Credit Card, or Loan financial account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "accountType": { "type": "string", "enum": ["cash", "bank", "credit_card", "loan"] },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 50 },
+        "ifsc": { "type": "string", "maxLength": 20 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "openingBalance": { "type": "number" },
+        "currentBalance": { "type": "number" },
+        "overdraftLimit": { "type": "number" },
+        "interestRate": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "name", "accountType", "openingBalance", "currentBalance", "createdAt", "updatedAt"]
+    },
+    "BankTransaction": {
+      "title": "BankTransaction",
+      "description": "Account deposit, withdrawal, transfer, cheque, or linked transaction.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "toAccountId": { "type": "string", "maxLength": 128 },
+        "toAccountName": { "type": "string", "maxLength": 120 },
+        "txType": { "type": "string", "enum": ["deposit", "withdrawal", "transfer", "cheque", "loan_payment", "sale", "purchase", "payment_in", "payment_out", "expense", "income", "reversal"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "chequeNumber": { "type": "string", "maxLength": 40 },
+        "chequeStatus": { "type": "string", "enum": ["none", "pending", "cleared", "bounced"] },
+        "refId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "accountId", "accountName", "txType", "amount", "date", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Double-entry General Ledger posting record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "voucherType": { "type": "string", "maxLength": 40 },
+        "voucherNumber": { "type": "string", "maxLength": 60 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "accountHead": { "type": "string", "maxLength": 120 },
+        "accountGroup": { "type": "string", "enum": ["Asset", "Liability", "Equity", "Income", "Expense"] },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "debit": { "type": "number" },
+        "credit": { "type": "number" },
+        "narration": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "date", "voucherType", "accountHead", "accountGroup", "debit", "credit", "createdAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Staff user record with role and granular module access permissions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["owner", "manager", "employee"] },
+        "salary": { "type": "number" },
+        "permissions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "name", "role", "permissions", "active", "createdAt", "updatedAt"]
+    },
+    "OnlineOrder": {
+      "title": "OnlineOrder",
+      "description": "Customer order placed via the Online Storefront.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerAddress": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "dispatched", "delivered", "converted", "cancelled"] },
+        "convertedInvoiceId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "orderNumber", "date", "customerName", "items", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Cloud backup snapshot metadata for business records.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 140 },
+        "recordCounts": { "type": "object" },
+        "sizeBytes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "label", "sizeBytes", "createdAt"]
+    },
+    "PublicStore": {
+      "title": "PublicStore",
+      "description": "Sanitized public storefront catalog without private business financial data.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "enabled": { "type": "boolean" },
+        "products": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "storeName", "enabled", "products", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile isolated by userId."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Master business profile isolated by ownerId."
+    },
+    "/businesses/{businessId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories scoped to a business."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products and services scoped to a business."
+    },
+    "/businesses/{businessId}/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Customers and suppliers scoped to a business."
+    },
+    "/businesses/{businessId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Sales, purchases, quotations, proforma, orders, challans, credit/debit notes."
+    },
+    "/businesses/{businessId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment receipts and payouts."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expenses with GST ITC details."
+    },
+    "/businesses/{businessId}/incomes/{incomeId}": {
+      "schema": { "$ref": "#/entities/Income" },
+      "description": "Other business incomes."
+    },
+    "/businesses/{businessId}/stockTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/StockTransaction" },
+      "description": "Immutable stock movement audit log."
+    },
+    "/businesses/{businessId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "Cash, Bank, Credit Card, and Loan accounts."
+    },
+    "/businesses/{businessId}/bankTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/BankTransaction" },
+      "description": "Banking transactions, transfers, and cheque logs."
+    },
+    "/businesses/{businessId}/ledgerEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Double-entry accounting ledger entries."
+    },
+    "/businesses/{businessId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employees and module permission configurations."
+    },
+    "/businesses/{businessId}/onlineOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/OnlineOrder" },
+      "description": "Online storefront customer orders."
+    },
+    "/businesses/{businessId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Cloud backup logs."
+    },
+    "/publicStores/{businessId}": {
+      "schema": { "$ref": "#/entities/PublicStore" },
+      "description": "Publicly accessible storefront catalog without private business financials."
+    }
+  }
+}
