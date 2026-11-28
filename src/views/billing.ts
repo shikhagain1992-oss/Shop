@@ -252,13 +252,18 @@ export function buildInvoicePrintHtml(business: Business, inv: Invoice, template
   `;
 }
 
-export function openInvoicePreviewModal(inv: Invoice, initialTemplate?: BillPrintTemplate): void {
+export function openInvoicePreviewModal(
+  inv: Invoice,
+  initialTemplate?: BillPrintTemplate,
+  autoPrint = false
+): void {
   const business = getActiveBusiness();
   if (!business) return;
 
   let currentTemplate: BillPrintTemplate =
     initialTemplate ||
     (business.invoiceTemplate === 'thermal' ? 'thermal80' : business.invoiceTemplate || 'modern');
+  let didAutoPrint = false;
 
   const drawModal = (body: HTMLElement) => {
     const canConvert = ['quotation', 'proforma', 'sales_order', 'delivery_challan', 'purchase_order'].includes(inv.docType) && inv.status !== 'converted' && inv.status !== 'cancelled';
@@ -411,6 +416,20 @@ export function openInvoicePreviewModal(inv: Invoice, initialTemplate?: BillPrin
         showToast('E-Invoice IRN / E-Way Bill details updated.');
       };
     }
+    if (autoPrint && !didAutoPrint) {
+      didAutoPrint = true;
+      const thermalArg: false | '80mm' | '58mm' =
+        currentTemplate === 'thermal58'
+          ? '58mm'
+          : currentTemplate === 'thermal80' || currentTemplate === 'thermal'
+          ? '80mm'
+          : false;
+      printHtmlDocument(
+        `${inv.invoiceNumber} - ${business.name}`,
+        buildInvoicePrintHtml(business, inv, currentTemplate),
+        thermalArg
+      );
+    }
   };
 
   openModal(`${DOC_TYPE_LABELS[inv.docType]} · ${inv.invoiceNumber}`, '', drawModal, 'max-w-4xl');
@@ -428,6 +447,13 @@ export function openInvoiceBuilderModal(defaultDocType: DocType = 'sale_gst', du
   let paidAmountManual = false;
   let paidAmount = 0;
   let showLivePreview = window.innerWidth >= 1280;
+  let printFormatOnSave: BillPrintTemplate =
+    business.invoiceTemplate === 'classic'
+      ? 'classic'
+      : business.invoiceTemplate === 'modern'
+      ? 'modern'
+      : 'thermal80';
+  let triggerPrintOnComplete = false;
 
   interface DraftRow {
     productId: string;
@@ -847,9 +873,24 @@ export function openInvoiceBuilderModal(defaultDocType: DocType = 'sale_gst', du
               }
             </div>
 
-            <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
-              <button type="button" data-close-modal class="apple-btn-secondary px-4 py-2 text-xs cursor-pointer">Cancel</button>
-              <button type="submit" id="ib-save-btn" class="apple-btn-primary px-6 py-2.5 text-xs cursor-pointer">Save &amp; Generate Bill (${formatINR(calc.grandTotal)})</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
+              <div class="flex items-center gap-2">
+                <label for="ib-print-format" class="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">Print Format:</label>
+                <select id="ib-print-format" class="apple-input px-2.5 py-1.5 text-xs">
+                  <option value="thermal80" ${printFormatOnSave === 'thermal80' ? 'selected' : ''}>Thermal 80mm + QR</option>
+                  <option value="thermal58" ${printFormatOnSave === 'thermal58' ? 'selected' : ''}>Thermal 58mm + QR</option>
+                  <option value="modern" ${printFormatOnSave === 'modern' ? 'selected' : ''}>Modern A4 / PDF</option>
+                  <option value="classic" ${printFormatOnSave === 'classic' ? 'selected' : ''}>Classic GST A4</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2.5">
+                <button type="button" data-close-modal class="apple-btn-secondary px-4 py-2 text-xs cursor-pointer">Cancel</button>
+                <button type="submit" id="ib-save-btn" class="apple-btn-secondary px-4 py-2 text-xs font-semibold cursor-pointer">Save Bill</button>
+                <button type="button" id="ib-save-print-btn" class="apple-btn-primary px-5 py-2.5 text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                  ${icon('printer', 'w-4 h-4')}
+                  <span>Save &amp; Print Bill (${formatINR(calc.grandTotal)})</span>
+                </button>
+              </div>
             </div>
           </form>
         `;
@@ -1061,8 +1102,26 @@ export function openInvoiceBuilderModal(defaultDocType: DocType = 'sale_gst', du
           renderBuilder();
         };
 
-        (body.querySelector('#invoice-builder-form') as HTMLFormElement).onsubmit = async (e) => {
+        const printFmtSel = body.querySelector('#ib-print-format') as HTMLSelectElement | null;
+        if (printFmtSel) {
+          printFmtSel.onchange = () => {
+            printFormatOnSave = printFmtSel.value as BillPrintTemplate;
+          };
+        }
+
+        const formEl = body.querySelector('#invoice-builder-form') as HTMLFormElement;
+        const savePrintBtn = body.querySelector('#ib-save-print-btn') as HTMLButtonElement | null;
+        if (savePrintBtn) {
+          savePrintBtn.onclick = () => {
+            triggerPrintOnComplete = true;
+            formEl.requestSubmit();
+          };
+        }
+
+        formEl.onsubmit = async (e) => {
           e.preventDefault();
+          const shouldAutoPrint = triggerPrintOnComplete;
+          triggerPrintOnComplete = false;
           const validRows = rows.filter((r) => r.name.trim() && r.qty > 0);
           if (validRows.length === 0) {
             showToast('Add at least one valid product/service line item.', 'error');
@@ -1077,8 +1136,15 @@ export function openInvoiceBuilderModal(defaultDocType: DocType = 'sale_gst', du
           const finalBal = round2(finalCalc.grandTotal - finalPaid);
           const finalPos = INDIAN_STATES.find((s) => s.code === placeOfSupplyCode);
           const saveBtn = body.querySelector('#ib-save-btn') as HTMLButtonElement;
+          const printSaveBtn = body.querySelector('#ib-save-print-btn') as HTMLButtonElement | null;
           saveBtn.disabled = true;
-          saveBtn.textContent = 'Saving to Firestore...';
+          if (printSaveBtn) {
+            printSaveBtn.disabled = true;
+            if (shouldAutoPrint) printSaveBtn.textContent = 'Saving & Preparing Print...';
+          } else {
+            saveBtn.textContent = 'Saving...';
+          }
+          if (!shouldAutoPrint) saveBtn.textContent = 'Saving...';
 
           try {
             const status =
@@ -1142,15 +1208,20 @@ export function openInvoiceBuilderModal(defaultDocType: DocType = 'sale_gst', du
               businessId: business.id,
               ...invoicePayload,
             };
-            showToast(`${DOC_TYPE_LABELS[docType]} ${invoiceNumber} saved! Ready to print.`);
-            // Immediately display the generated bill with QR code & thermal print buttons
-            openInvoicePreviewModal(
-              savedInvoice,
-              business.invoiceTemplate === 'classic' ? 'classic' : business.invoiceTemplate === 'modern' ? 'modern' : 'thermal80'
+            showToast(
+              shouldAutoPrint
+                ? `${DOC_TYPE_LABELS[docType]} ${invoiceNumber} saved — opening print dialog...`
+                : `${DOC_TYPE_LABELS[docType]} ${invoiceNumber} saved! Ready to print.`
             );
+            // Display the generated bill with QR code and auto-trigger print when Save & Print was chosen
+            openInvoicePreviewModal(savedInvoice, printFormatOnSave, shouldAutoPrint);
           } catch (err) {
             saveBtn.disabled = false;
-            saveBtn.textContent = `Save & Generate Bill`;
+            saveBtn.textContent = 'Save Bill';
+            if (printSaveBtn) {
+              printSaveBtn.disabled = false;
+              printSaveBtn.innerHTML = `${icon('printer', 'w-4 h-4')}<span>Save &amp; Print Bill (${formatINR(finalCalc.grandTotal)})</span>`;
+            }
             showToast(err instanceof Error ? err.message : 'Failed to save invoice', 'error');
           }
         };

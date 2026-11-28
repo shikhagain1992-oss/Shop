@@ -4,8 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command, isPreview}) => {
   return {
+    // Use '/Shop/' for GitHub Pages production builds & preview while keeping '/' for local dev server.
+    base: command === 'serve' && !isPreview ? '/' : '/Shop/',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +26,14 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Ensure GitHub Pages serves static assets without Jekyll interference and handles fallback routes.
+          const indexHtml = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
+            if (fs.existsSync(indexHtml)) {
+              fs.copyFileSync(indexHtml, path.resolve(distDir, '404.html'));
+            }
           }
         },
       },

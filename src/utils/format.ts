@@ -621,7 +621,11 @@ export function resizeImageToDataUrl(file: File, maxW = 320, maxH = 320): Promis
 
 /** Print HTML content cleanly inside an isolated hidden iframe (supports A4, 80mm thermal, and 58mm thermal printers) */
 export function printHtmlDocument(title: string, bodyHtml: string, thermal: boolean | '80mm' | '58mm' = false): void {
+  const existingFrame = document.getElementById('khataflow-print-frame');
+  if (existingFrame) existingFrame.remove();
+
   const iframe = document.createElement('iframe');
+  iframe.id = 'khataflow-print-frame';
   iframe.style.position = 'fixed';
   iframe.style.right = '0';
   iframe.style.bottom = '0';
@@ -680,15 +684,20 @@ export function printHtmlDocument(title: string, bodyHtml: string, thermal: bool
 </html>`);
   doc.close();
 
+  const cleanup = () => {
+    if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+  };
+
   const triggerPrint = () => {
-    try {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-    } finally {
-      setTimeout(() => {
-        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-      }, 2000);
+    const win = iframe.contentWindow;
+    if (!win) {
+      cleanup();
+      return;
     }
+    win.onafterprint = cleanup;
+    win.focus();
+    win.print();
+    setTimeout(cleanup, 60000);
   };
 
   setTimeout(triggerPrint, 350);

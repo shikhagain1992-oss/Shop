@@ -98,7 +98,10 @@ export function renderAuthView(root: HTMLElement): void {
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Continue with Google';
-      errEl.textContent = err instanceof Error ? err.message : 'Sign-in failed. Please allow popups and try again.';
+      const rawMsg = err instanceof Error ? err.message : 'Sign-in failed. Please allow popups and try again.';
+      errEl.textContent = rawMsg.includes('auth/unauthorized-domain')
+        ? `Domain "${window.location.hostname}" is not authorized in Firebase Authentication. Add it under Firebase Console → Authentication → Settings → Authorized domains.`
+        : rawMsg;
       errEl.classList.remove('hidden');
     }
   };
