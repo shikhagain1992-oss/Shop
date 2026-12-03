@@ -124,6 +124,11 @@ export function buildInvoicePrintHtml(business: Business, inv: Invoice, template
         <div class="font-bold font-numeric" style="font-size:${is58mm ? '9.5px' : '10.5px'};margin-top:4px;">${escapeHtml(qrCaption)}</div>
         <div class="muted" style="font-size:${is58mm ? '8.5px' : '9px'};">${escapeHtml(qrSubCaption)}</div>
       </div>
+      <div style="text-align:right;margin-top:12px;padding-top:6px;">
+        <div class="muted" style="font-size:${is58mm ? '8.5px' : '9.5px'};">For ${escapeHtml(business.name)}</div>
+        ${business.signatureDataUrl ? `<img src="${escapeHtml(business.signatureDataUrl)}" alt="Signature" style="height:36px;margin-left:auto;margin-top:4px;object-fit:contain;" />` : `<div style="height:30px;"></div>`}
+        <div class="muted" style="font-size:${is58mm ? '8px' : '9px'};border-top:1px solid #000000;display:inline-block;padding-top:2px;margin-top:2px;">Authorized Signatory</div>
+      </div>
       <div style="text-align:center;margin-top:8px;padding-top:4px;border-top:1px dashed #94a3b8;">
         <div class="font-bold" style="font-size:${is58mm ? '9.5px' : '10.5px'};">Thank you for your business!</div>
         <div class="muted" style="font-size:8.5px;">Computer Generated GST Bill</div>
@@ -261,8 +266,7 @@ export function openInvoicePreviewModal(
   if (!business) return;
 
   let currentTemplate: BillPrintTemplate =
-    initialTemplate ||
-    (business.invoiceTemplate === 'thermal' ? 'thermal80' : business.invoiceTemplate || 'modern');
+    initialTemplate || 'thermal80';
   let didAutoPrint = false;
 
   const drawModal = (body: HTMLElement) => {
