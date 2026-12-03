@@ -207,8 +207,8 @@ export function buildInvoicePrintHtml(business: Business, inv: Invoice, template
           </tbody>
         </table>
 
-        <div class="flex mt-4" style="gap:20px;">
-          <div style="flex:1;">
+        <div class="flex mt-4" style="gap:24px; align-items: flex-start;">
+          <div style="flex:1; min-width: 0;">
             <div class="box">
               <div class="muted" style="font-weight:600;">Amount in Words</div>
               <div class="font-bold" style="margin-top:2px;">${escapeHtml(numberToIndianWords(inv.grandTotal))}</div>
@@ -229,7 +229,7 @@ export function buildInvoicePrintHtml(business: Business, inv: Invoice, template
             </div>
           </div>
 
-          <div style="width:270px;">
+          <div style="width:280px; flex-shrink: 0;">
             <div class="box">
               <div class="flex mb-2"><span class="muted">Subtotal</span><span class="font-numeric">${formatINR(inv.subtotal || 0)}</span></div>
               ${inv.discountTotal ? `<div class="flex mb-2"><span class="muted">Discount</span><span class="font-numeric">-${formatINR(inv.discountTotal)}</span></div>` : ''}
